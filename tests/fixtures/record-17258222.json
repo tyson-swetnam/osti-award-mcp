@@ -1,0 +1,60 @@
+[
+  {
+    "language": "English",
+    "entry_date": "2026-10-14T10:14:17Z",
+    "relation": "Journal Name: Review of Scientific Instruments Journal Issue: 10 Journal Volume: 97",
+    "identifier": "FC02-04ER54698; SC0014264",
+    "journal_issue": "10",
+    "country_publication": "United States",
+    "publisher": "AIP Publishing",
+    "journal_type": "AM",
+    "doi": "10.1063/5.0353742",
+    "description": "A Laser Blow-Off (LBO) impurity injection system was developed and installed on the DIII-D tokamak to enable controlled, repeatable studies of impurity and heat transport under reactor-relevant plasma conditions. The system employs a high-energy (up to 1.2 J), pulsed Nd:YAG laser, operating typically at 10 Hz and up to 50 Hz, coupled to a fast piezoelectric steering mirror assembly, allowing multiple, precisely timed impurity injections within a single plasma discharge, with accurate control of the injection location. Independent control of laser energy, beam size, and focal position enables selection of the target energy density and ablated particle number, facilitating controlled injection of trace to non-trace low- and high-Z materials, such as calcium and tungsten, with typical injected particle numbers spanning ~10<sup>17</sup> – 10<sup>19</sup> (low-Z) and ~10<sup>14</sup> – 10<sup>16</sup> (high-Z). The system supports injection of a wide range of materials (over 30 elements is available), enabling both non-perturbative trace impurity injections that nevertheless remain detectable in the plasma and perturbative impurity injections suitable for validation studies of impurity radiation effects on plasma performance. The injected impurities are monitored using DIII-D’s comprehensive suite of spectroscopic diagnostics to characterize impurity evolution and radial transport. This work details the design and integration of the LBO system on DIII-D and presents impurity and thermal transport studies enabled by controlled impurity injection in quiescent H-mode, hybrid, negative triangularity, and resonant magnetic perturbation-induced edge-localized modes-suppressed plasmas.",
+    "title": "A multi-pulse, multi-species laser blow-off system on DIII-D for impurity transport studies",
+    "other_number": "Journal ID: ISSN 0034-6748; Journal ID: ISSN 1089-7623;A30523",
+    "contract_number": "FC02-04ER54698; SC0014264",
+    "publication_date": "2026-10-01T00:00:00Z",
+    "journal_volume": "97",
+    "osti_id": "17258222",
+    "journal_name": "Review of Scientific Instruments",
+    "product_type": "Journal Article",
+    "authors": [
+      "Biwole, A. Tema [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0000000247052743)",
+      "Howard, N. T. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0000000287876309)",
+      "Odstrcil, T. [General Atomics, San Diego, CA (United States)] (ORCID:0000000341734230)",
+      "Hughes, J. W. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0000000348024944)",
+      "Viera, R. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)]",
+      "Leccacorvi, R. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)]",
+      "Winkel, M. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0009000481704698)",
+      "Pierson, S. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)]"
+    ],
+    "subjects": [
+      "Injection seeder",
+      "Laser ablation",
+      "Particle beam injection",
+      "Plasma impurities",
+      "Plasma transport properties"
+    ],
+    "article_type": "Accepted Manuscript",
+    "format": "Article No. 103502",
+    "doe_contract_number": "FC02-04ER54698; SC0014264",
+    "sponsor_orgs": ["USDOE Office of Science (SC), Fusion Energy Sciences (FES)"],
+    "research_orgs": ["General Atomics, San Diego, CA (United States)"],
+    "journal_issn": "ISSN 0034-6748",
+    "other_identifiers": ["Journal ID: ISSN 0034-6748; Journal ID: ISSN 1089-7623;A30523"],
+    "links": [
+      {
+        "rel": "citation",
+        "href": "https://www.osti.gov/biblio/17258222"
+      },
+      {
+        "rel": "fulltext",
+        "href": "https://www.osti.gov/servlets/purl/17258222"
+      },
+      {
+        "rel": "citation_doe_pages",
+        "href": "https://www.osti.gov/pages/biblio/17258222"
+      }
+    ]
+  }
+]

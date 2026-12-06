@@ -1,0 +1,17 @@
+[
+  { "code": "award", "description": "Award" },
+  { "code": "contract", "description": "Contract" },
+  { "code": "crowdfunding", "description": "Crowd Funding" },
+  { "code": "endowment", "description": "Endowment" },
+  { "code": "equipment", "description": "Equipment" },
+  { "code": "facilities", "description": "Facilities" },
+  { "code": "fellowship", "description": "Fellowship" },
+  { "code": "grant", "description": "Grant" },
+  { "code": "loan", "description": "Loan" },
+  { "code": "other", "description": "Other" },
+  { "code": "prize", "description": "Prize" },
+  { "code": "salary-award", "description": "Salary Award" },
+  { "code": "secondment", "description": "Secondment" },
+  { "code": "seed-funding", "description": "Seed Funding" },
+  { "code": "training-grant", "description": "Training Grant" }
+]
