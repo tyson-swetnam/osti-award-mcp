@@ -1,0 +1,91 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+build/
+dist/
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Cache
+.npm/
+.eslintcache
+.cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn
+.yarn-integrity
+
+# TypeScript cache
+*.tsbuildinfo
+
+# MCP specific
+mcp-config.json.local
+
+# Raw API probe output (scripts/probe-osti-api.sh)
+live-probe/
+
+# Local docs site build (scripts/check-docs.sh --build)
+_site/
+docs/.jekyll-cache/
+
+# --- Claude Code local settings & MCP configs (may contain secrets) ---
+# See the claude-project-template repo ("Claude Project Gitignore").
+.claude/settings.local.json
+.claude/*.local.json
+.claude/*.local.md
+CLAUDE.local.md
+.mcp.json
+.claude/mcp.json
+/claude_desktop_config.json
