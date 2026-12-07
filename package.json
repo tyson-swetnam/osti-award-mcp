@@ -1,0 +1,68 @@
+{
+  "name": "osti-award-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the DOE OSTI Award DOI Service API and OSTI.GOV records API",
+  "main": "build/index.js",
+  "bin": {
+    "osti-award-mcp": "build/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node build/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:live": "npm run build && OSTI_LIVE=1 jest -c jest.live.config.cjs --runInBand",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "type-check": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "validate:live": "npm run build && node scripts/validate-live.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "osti",
+    "doe",
+    "awards",
+    "doi",
+    "grants",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "files": [
+    "build",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "axios": "^1.6.2",
+    "axios-retry": "^4.0.0",
+    "winston": "^3.11.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.10.0",
+    "axios-mock-adapter": "^2.1.0",
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.1.0",
+    "ts-jest": "^29.4.14",
+    "tsx": "^4.6.0",
+    "typescript": "^5.3.2",
+    "typescript-eslint": "^8.74.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10"
+  }
+}

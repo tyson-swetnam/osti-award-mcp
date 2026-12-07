@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "osti-awards": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/osti-award-mcp/build/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}

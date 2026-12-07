@@ -1,0 +1,44 @@
+name: Live OSTI API
+
+# Runs the live suite (tests/live) against the public OSTI Award DOI Service
+# and OSTI.GOV records APIs and the built server. Weekly, to catch upstream API
+# drift, and on demand. The public endpoints need no credentials; the keyed
+# lookup tests run only when the OSTI_API_KEY repository secret is set.
+on:
+  schedule:
+    - cron: '0 9 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-api
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    name: Live API tests
+    timeout-minutes: 30
+    env:
+      OSTI_API_KEY: ${{ secrets.OSTI_API_KEY }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run live tests (builds first)
+        run: npm run test:live
+
+      - name: Smoke check the built server
+        run: node scripts/validate-live.mjs

@@ -1,0 +1,8 @@
+{
+  "errors": [
+    {
+      "status": "400",
+      "detail": "{\n  \"responseHeader\":{\n    \"zkConnected\":true,\n    \"status\":400,\n    \"QTime\":0,\n    \"params\":{\n      \"q\":\"fusion\",\n      \"sort\":\"bogus\",\n      \"rows\":\"0\",\n      \"_forwardedCount\":\"1\"\n    }\n  },\n  \"error\":{\n    \"metadata\":[\"error-class\",\"org.apache.solr.common.SolrException\",\"root-error-class\",\"org.apache.solr.common.SolrException\"],\n    \"msg\":\"Can't determine a Sort Order (asc or desc) in sort spec 'bogus', pos=5\",\n    \"code\":400\n  }\n}"
+    }
+  ]
+}

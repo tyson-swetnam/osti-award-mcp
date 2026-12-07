@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "osti-awards": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["build/index.js"],
+      "env": {
+        "LOG_LEVEL": "info",
+        "OSTI_API_KEY": "${OSTI_API_KEY:-}"
+      }
+    }
+  }
+}

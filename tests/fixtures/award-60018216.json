@@ -1,0 +1,82 @@
+{
+  "osti_id": 60018216,
+  "lead_site": "EMSL",
+  "award_num": "62319",
+  "award_doi": "10.46936/intm.proj.2026.62319/60018216",
+  "doi_infix": "intm.proj.2026.62319",
+  "ident_nums": ["dc823fb6-8cfe-5c1e-b793-6f545ab74fe9"],
+  "award_title": "Encapsulation for Community Resolution and Engineering (ENCORE)",
+  "award_description": "Microbial interactions are fundamental to engineering microbial communities, however, phenotyping these interactions at scale remains a major capability gap. This project will integrate alginate bead encapsulation into EMSL workflows to co-sequester defined microbial pairs or small consortia into millions of isolated, permeable microenvironments for phenotypic interrogation. Each bead encapsulated microbial consortium will be interrogated with interaction-depended fluorescent reporters, activity-based probes, metabolic or viability strains, or genetically encoded biosensors enabling fluorescence-activated cell sorting (FACS) to enrich beads containing desired behaviors. Isolation via FACS will support targeted multi-omic analyses linking transcriptomic, proteomic, and metabolomic signatures to specific community partners, allowing for high-throughput combinatorial screening. Using a stage-gated design–build–test plan, this project leverages existing EMSL FACS and omics pipelines to deliver a modular, next-generation interaction phenotyping capability that complements AMP2/M2PC, improves recovery of rare/slow-growing variants, and strengthens BER-relevant synthetic community design and critical-minerals research.",
+  "award_date_range_start": "2026-11-01",
+  "award_status": "V",
+  "is_hidden": false,
+  "investigator": [
+    {
+      "first_name": "William",
+      "last_name": "Chrisler",
+      "investigator_orcid": "0000000238292454",
+      "role": "investigator",
+      "affiliations": [
+        {
+          "organization_name": "Pacific Northwest National Laboratory",
+          "organization_country": "US",
+          "ror_id": "05h992307"
+        }
+      ]
+    },
+    {
+      "first_name": "Kirsten",
+      "last_name": "Hofmockel",
+      "investigator_orcid": "0000000315862167",
+      "role": "investigator",
+      "affiliations": [
+        {
+          "organization_name": "Pacific Northwest National Laboratory",
+          "organization_country": "US",
+          "ror_id": "05h992307"
+        }
+      ]
+    },
+    {
+      "first_name": "Ryan",
+      "last_name": "McClure",
+      "investigator_orcid": "0000000305736917",
+      "role": "investigator",
+      "affiliations": [
+        {
+          "organization_name": "Pacific Northwest National Laboratory",
+          "organization_country": "US",
+          "ror_id": "05h992307"
+        }
+      ]
+    },
+    {
+      "first_name": "Nicholas",
+      "last_name": "Reichart",
+      "investigator_orcid": "0000000239012039",
+      "role": "lead_investigator",
+      "affiliations": [
+        {
+          "organization_name": "Pacific Northwest National Laboratory",
+          "organization_country": "US",
+          "ror_id": "05h992307"
+        }
+      ]
+    },
+    {
+      "first_name": "Tushar",
+      "last_name": "Aggarwal",
+      "investigator_orcid": "0000000266410964",
+      "role": "investigator",
+      "affiliations": [
+        {
+          "organization_name": "Environmental Molecular Sciences Laboratory",
+          "organization_country": "US",
+          "ror_id": "04rc0xn13"
+        }
+      ]
+    }
+  ],
+  "award_funding_type": "award",
+  "award_urls": ["https://sc-data.emsl.pnnl.gov/?projectId=62319"]
+}

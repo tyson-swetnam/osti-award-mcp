@@ -1,0 +1,116 @@
+[
+  {
+    "language": "English",
+    "entry_date": "2026-10-14T10:14:17Z",
+    "relation": "Journal Name: Review of Scientific Instruments Journal Issue: 10 Journal Volume: 97",
+    "identifier": "FC02-04ER54698; SC0014264",
+    "journal_issue": "10",
+    "country_publication": "United States",
+    "publisher": "AIP Publishing",
+    "journal_type": "AM",
+    "doi": "10.1063/5.0353742",
+    "description": "A Laser Blow-Off (LBO) impurity injection system was developed and installed on the DIII-D tokamak to enable controlled, repeatable studies of impurity and heat transport under reactor-relevant plasma conditions. The system employs a high-energy (up to 1.2 J), pulsed Nd:YAG laser, operating typically at 10 Hz and up to 50 Hz, coupled to a fast piezoelectric steering mirror assembly, allowing multiple, precisely timed impurity injections within a single plasma discharge, with accurate control of the injection location. Independent control of laser energy, beam size, and focal position enables selection of the target energy density and ablated particle number, facilitating controlled injection of trace to non-trace low- and high-Z materials, such as calcium and tungsten, with typical injected particle numbers spanning ~10<sup>17</sup> – 10<sup>19</sup> (low-Z) and ~10<sup>14</sup> – 10<sup>16</sup> (high-Z). The system supports injection of a wide range of materials (over 30 elements is available), enabling both non-perturbative trace impurity injections that nevertheless remain detectable in the plasma and perturbative impurity injections suitable for validation studies of impurity radiation effects on plasma performance. The injected impurities are monitored using DIII-D’s comprehensive suite of spectroscopic diagnostics to characterize impurity evolution and radial transport. This work details the design and integration of the LBO system on DIII-D and presents impurity and thermal transport studies enabled by controlled impurity injection in quiescent H-mode, hybrid, negative triangularity, and resonant magnetic perturbation-induced edge-localized modes-suppressed plasmas.",
+    "title": "A multi-pulse, multi-species laser blow-off system on DIII-D for impurity transport studies",
+    "other_number": "Journal ID: ISSN 0034-6748; Journal ID: ISSN 1089-7623;A30523",
+    "contract_number": "FC02-04ER54698; SC0014264",
+    "publication_date": "2026-10-01T00:00:00Z",
+    "journal_volume": "97",
+    "osti_id": "17258222",
+    "journal_name": "Review of Scientific Instruments",
+    "product_type": "Journal Article",
+    "authors": [
+      "Biwole, A. Tema [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0000000247052743)",
+      "Howard, N. T. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0000000287876309)",
+      "Odstrcil, T. [General Atomics, San Diego, CA (United States)] (ORCID:0000000341734230)",
+      "Hughes, J. W. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0000000348024944)",
+      "Viera, R. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)]",
+      "Leccacorvi, R. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)]",
+      "Winkel, M. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)] (ORCID:0009000481704698)",
+      "Pierson, S. [MIT Plasma Science and Fusion Center, Cambridge, MA (United States)]"
+    ],
+    "subjects": [
+      "Injection seeder",
+      "Laser ablation",
+      "Particle beam injection",
+      "Plasma impurities",
+      "Plasma transport properties"
+    ],
+    "article_type": "Accepted Manuscript",
+    "format": "Article No. 103502",
+    "doe_contract_number": "FC02-04ER54698; SC0014264",
+    "sponsor_orgs": ["USDOE Office of Science (SC), Fusion Energy Sciences (FES)"],
+    "research_orgs": ["General Atomics, San Diego, CA (United States)"],
+    "journal_issn": "ISSN 0034-6748",
+    "other_identifiers": ["Journal ID: ISSN 0034-6748; Journal ID: ISSN 1089-7623;A30523"],
+    "links": [
+      {
+        "rel": "citation",
+        "href": "https://www.osti.gov/biblio/17258222"
+      },
+      {
+        "rel": "fulltext",
+        "href": "https://www.osti.gov/servlets/purl/17258222"
+      },
+      {
+        "rel": "citation_doe_pages",
+        "href": "https://www.osti.gov/pages/biblio/17258222"
+      }
+    ]
+  },
+  {
+    "language": "English",
+    "entry_date": "2026-11-09T11:11:02Z",
+    "relation": "Journal Name: Physics of Plasmas Journal Issue: 11 Journal Volume: 33",
+    "identifier": "FG02-99ER54546; SC0024548; AC52-07NA27344",
+    "journal_issue": "11",
+    "country_publication": "United States",
+    "publisher": "American Institute of Physics (AIP)",
+    "journal_type": "AM",
+    "doi": "10.1063/5.0351043",
+    "description": "A new simulation tool for macroscale dynamics in stellarators, NIMSTELL [Sovinec et al., “Semi-implicit stellarator magnetohydrodynamics (MHD) with nodal spectral elements,” arXiv:2606.28613 (2026)], is verified through benchmarking with the time-dependent code JOREK [Nikulsin et al., Phys. Plasmas 29, 063901 (2022)] and the eigenvalue code CASTOR3D [E. Strumberger and S. Günter, Nucl. Fusion 57, 016032 (2016)]. The comparisons establish NIMSTELL's accuracy and reliability in representative configurations, where analytical results are not tractable. Results from all three codes are assessed for linear tearing and ballooning instabilities in W7-A and tearing in a quasi-axisymmetric (QA) configuration. NIMSTELL and CASTOR3D are also applied to global non-resonant interchange in a quasi-helically symmetric (QH) configuration. The computed NIMSTELL and CASTOR3D growth rates agree to the level of 1.5% and 3% for tearing modes in W7-A and QA configurations, respectively, to 5.8% for a W7-A ballooning mode, and to 1.6% for a global interchange mode in QH configurations. While NIMSTELL results also agree with JOREK for a majority of the benchmark cases, the numerical discrepancies are somewhat larger than those with respect to CASTOR3D in specific parameter regimes. The discrepancies are largely ascribed to the use of reduced-MHD modeling in the JOREK computations. In addition to benchmarking, the nonlinear capability of NIMSTELL is demonstrated by modeling the loss of pressure due to global interchange modes in the QH configuration. As a result, the successful verification presented in this work provides support for applying NIMSTELL to physically relevant stability analyses of current experiments and future designs.",
+    "title": "Verification of the NIMSTELL code via application to linear magnetohydrodynamic instabilities in stellarators",
+    "other_number": "Journal ID: ISSN 1070-664X; Journal ID: ISSN 1089-7674",
+    "contract_number": "AC52-07NA27344; FG02-99ER54546; SC0024548",
+    "publication_date": "2026-11-02T00:00:00Z",
+    "journal_volume": "33",
+    "osti_id": "17427405",
+    "journal_name": "Physics of Plasmas",
+    "product_type": "Journal Article",
+    "authors": [
+      "Patil, Sanket [University of Wisconsin-Madison, WI (United States)] (ORCID:0000000204720086)",
+      "Sovinec, Carl R. [University of Wisconsin-Madison, WI (United States)] (ORCID:0000000213945690)",
+      "Ramasamy, Rohan [Max Planck Institute for Plasma Physics, Garching (Germany)] (ORCID:0000000213002043)",
+      "Nikulsin, Nikita [Max Planck Institute for Plasma Physics, Greifswald (Germany)] (ORCID:0000000318611777)"
+    ],
+    "subjects": [
+      "70 PLASMA PHYSICS AND FUSION TECHNOLOGY",
+      "Magnetohydrodynamics computation",
+      "Stellarators"
+    ],
+    "article_type": "Accepted Manuscript",
+    "format": "Article No. 113901",
+    "doe_contract_number": "AC52-07NA27344; FG02-99ER54546; SC0024548",
+    "sponsor_orgs": ["USDOE"],
+    "research_orgs": [
+      "Max Planck Inst. for Plasma Physics, Garching (Germany)",
+      "Proxima Fusion (Germany)",
+      "Univ. of Wisconsin-Madison, WI (United States)"
+    ],
+    "journal_issn": "ISSN 1089-7674",
+    "other_identifiers": ["Journal ID: ISSN 1070-664X; Journal ID: ISSN 1089-7674"],
+    "links": [
+      {
+        "rel": "citation",
+        "href": "https://www.osti.gov/biblio/17427405"
+      },
+      {
+        "rel": "fulltext",
+        "href": "https://www.osti.gov/servlets/purl/17427405"
+      },
+      {
+        "rel": "citation_doe_pages",
+        "href": "https://www.osti.gov/pages/biblio/17427405"
+      }
+    ]
+  }
+]

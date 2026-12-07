@@ -1,0 +1,37 @@
+# Streamable HTTP deployment of the OSTI Award MCP server.
+#   docker compose up -d            -> http://localhost:3000/mcp
+#   docker compose --profile dev up -> source-mounted dev server on :3001
+services:
+  osti-award-mcp:
+    build: .
+    image: osti-award-mcp:latest
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      MCP_TRANSPORT: http
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Comma-separated Host names clients use to reach the server (required
+      # behind a proxy or public hostname; empty disables the Host check)
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-}
+      # Optional: enables lookup_award_by_number and lookup_organization
+      OSTI_API_KEY: ${OSTI_API_KEY:-}
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:3000/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  osti-award-mcp-dev:
+    profiles: ['dev']
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npx tsx watch src/index.ts --http"
+    volumes:
+      - .:/app
+    ports:
+      - '3001:3000'
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      LOG_LEVEL: debug

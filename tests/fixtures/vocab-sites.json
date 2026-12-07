@@ -1,0 +1,32 @@
+{
+  "LBNL-ALS": {
+    "code": "LBNL-ALS",
+    "name": "Advanced Light Source",
+    "displayName": "Advanced Light Source (ALS)",
+    "rorid": "00319zh75"
+  },
+  "ANL-APS": {
+    "code": "ANL-APS",
+    "name": "Advanced Photon Source",
+    "displayName": "Advanced Photon Source (APS)",
+    "rorid": "04qxsr837"
+  },
+  "ALCF": {
+    "code": "ALCF",
+    "name": "Argonne Leadership Computing Facility",
+    "displayName": "Argonne Leadership Computing Facility (ALCF)",
+    "rorid": "01bj3aw27"
+  },
+  "ARM": {
+    "code": "ARM",
+    "name": "Atmospheric Radiation Measurement User Facility",
+    "displayName": "Atmospheric Radiation Measurements User Facility (ARM)",
+    "rorid": "01dvj3d25"
+  },
+  "DIII-D": {
+    "code": "DIII-D",
+    "name": "DIII-D National Fusion Facility",
+    "displayName": "DIII-D National Fusion Facility",
+    "rorid": "04zptmf07"
+  }
+}

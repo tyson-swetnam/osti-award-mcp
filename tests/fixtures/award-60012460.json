@@ -1,0 +1,36 @@
+{
+  "osti_id": 60012460,
+  "lead_site": "ASCRINCITE",
+  "award_num": "FUS166.OLCF",
+  "award_doi": "10.46936/INCITE/60012460",
+  "doi_infix": "INCITE",
+  "award_title": "Advancing Fusion and Fission Energy through Exascale",
+  "award_description": "The objective of this research is to provide capabilities essential to the deployment of novel fission and fusion technology. We seek unprecedented insight into large scale multi-physics phenomena in both fission and fusion energy systems. ~                                                             ",
+  "award_date_range_start": "2024-01-01",
+  "award_date_range_end": "2027-01-01",
+  "award_status": "V",
+  "is_hidden": false,
+  "investigator": [
+    {
+      "first_name": "Elia",
+      "last_name": "Merzari",
+      "role": "investigator",
+      "investigator_start_date": "2024-01-01",
+      "investigator_end_date": "2027-01-01",
+      "affiliations": [
+        {
+          "organization_name": "Pennsylvania State University",
+          "organization_country": "US",
+          "ror_id": ""
+        }
+      ]
+    }
+  ],
+  "award_funding_type": "facilities",
+  "additional_fund_org": [
+    {
+      "funder": "ORNL-OLCF",
+      "funding_type": "facilities"
+    }
+  ]
+}

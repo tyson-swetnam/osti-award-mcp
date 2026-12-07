@@ -1,0 +1,169 @@
+{
+  "responseHeader": {
+    "zkConnected": true,
+    "status": 0,
+    "QTime": 1,
+    "params": {
+      "q": "fusion",
+      "sort": "score desc,osti_id desc",
+      "rows": "3",
+      "_forwardedCount": "1"
+    }
+  },
+  "response": {
+    "numFound": 195,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+      {
+        "osti_id": 60012460,
+        "type": "award",
+        "lead_site": "ASCRINCITE",
+        "award_num": "FUS166.OLCF",
+        "award_status": "V",
+        "award_visible": true,
+        "award_doi": "10.46936/INCITE/60012460",
+        "award_landing_url": "https://www.osti.gov/award-doi-service/biblio/10.46936/INCITE/60012460",
+        "award_title": "Advancing Fusion and Fission Energy through Exascale",
+        "award_description": "The objective of this research is to provide capabilities essential to the deployment of novel fission and fusion technology. We seek unprecedented insight into large scale multi-physics phenomena in both fission and fusion energy systems. ~                                                             ",
+        "date_start": "2024-01-01T00:00:00Z",
+        "date_end": "2027-01-01T00:00:00Z",
+        "date_award_submitted_first": "2024-01-19T14:55:29.520Z",
+        "date_award_submitted_last": "2024-01-19T14:55:29.520Z",
+        "funders": {
+          "numFound": 2,
+          "start": 0,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "type": "funder",
+              "funding_type": "facilities",
+              "funder_name": "Office of Advanced Scientific Computing Research",
+              "funder_id": 100000015
+            },
+            {
+              "type": "funder",
+              "funding_type": "facilities",
+              "funder_name": "ORNL-OLCF",
+              "funder_id": 100000015
+            }
+          ]
+        },
+        "persons": {
+          "numFound": 1,
+          "start": 0,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "type": "person",
+              "date_start": "2024-01-01T00:00:00Z",
+              "date_end": "2027-01-01T00:00:00Z",
+              "first_name": "Elia",
+              "last_name": "Merzari",
+              "role": "investigator"
+            }
+          ]
+        }
+      },
+      {
+        "osti_id": 60012475,
+        "type": "award",
+        "lead_site": "ASCRINCITE",
+        "award_num": "FUS167.OLCF",
+        "award_status": "V",
+        "award_visible": true,
+        "award_doi": "10.46936/INCITE/60012475",
+        "award_landing_url": "https://www.osti.gov/award-doi-service/biblio/10.46936/INCITE/60012475",
+        "award_title": "Large-scale multiphysics simulations for optimized design of fusion devices.",
+        "award_description": "High-fidelity multiphysics simulations will be carried out to understand the effect of magnetohydrodynamics in fusion device blankets. The understanding will be used to explore the design space of fusion blankets with rigorous multiphysics analysis. The sensitivity of design parameters will be understood and optimization of design carried out based on the understanding.",
+        "date_start": "2024-01-01T00:00:00Z",
+        "date_end": "2025-01-01T00:00:00Z",
+        "date_award_submitted_first": "2024-01-19T14:55:36.754Z",
+        "date_award_submitted_last": "2024-01-19T14:55:36.754Z",
+        "funders": {
+          "numFound": 2,
+          "start": 0,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "type": "funder",
+              "funding_type": "facilities",
+              "funder_name": "Office of Advanced Scientific Computing Research",
+              "funder_id": 100000015
+            },
+            {
+              "type": "funder",
+              "funding_type": "facilities",
+              "funder_name": "ORNL-OLCF",
+              "funder_id": 100000015
+            }
+          ]
+        },
+        "persons": {
+          "numFound": 1,
+          "start": 0,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "type": "person",
+              "date_start": "2024-01-01T00:00:00Z",
+              "date_end": "2025-01-01T00:00:00Z",
+              "first_name": "Arpan",
+              "last_name": "Sircar",
+              "role": "investigator"
+            }
+          ]
+        }
+      },
+      {
+        "osti_id": 60005844,
+        "type": "award",
+        "lead_site": "EMSL",
+        "award_num": "49138",
+        "award_status": "S",
+        "award_visible": true,
+        "award_doi": "10.46936/cpcy.proj.2015.49138/60005844",
+        "award_landing_url": "https://www.osti.gov/award-doi-service/biblio/10.46936/cpcy.proj.2015.49138/60005844",
+        "award_title": "Microstructural Effects and Mass Transport in Ion-implanted Energy Materials",
+        "award_description": "Fusion power can provide clean, safe and sustainable energy. One of the top grand challenges for fusion economy is the materials engineering. A project under the fusion materials program at PNNL, sponsored by DOE Office of Science FES (Fusion Energy Science), will be carried out under this EMSL science theme user proposal. The experimental studies will focus on the scientific issues associated with microstructures and precipitates of the energy materials (primarily SiC) under extreme conditions (high radiation and high temperature). Ion implantation will be used as an accelerated aging approach to simulate the irradiated microstructure and introduce transmutants or their surrogates in the structure for study. It will be performed in collaboration with external institutions. The work scope of this study will include ion-beam irradiation induced disordering processes in SiC, microstructural evolution, thermal and dynamic recoveries of defects, roles of interfaces, trapping and clustering of defects and implanted species, atomic diffusion and mass transport, precipitation of fusion transmutants or their surrogates, and relationship between structure and property. The primary objective of this research is to advance the fundamental understanding of irradiation effects on the microstructures and physical/chemical properties of fusion materials. The understanding gained from this study will have a significant impact on discovery of new materials that are extremely resistant to nuclear radiation, which could be used for rational design of fusion power systems. The knowledge will also be useful for structural materials of fission reactors as well as for advanced nuclear waste forms for long-term storage or permanent disposal of long-lived radionuclides from existing and future spent nuclear fuels. The research is aligned with the US national strategic plan for clean and sustainable energy and supports DOE/OBER and EMSL missions for discovery of novel energy materials and technological innovation for protection of environments.",
+        "date_start": "2015-10-14T00:00:00Z",
+        "date_end": "2016-09-30T00:00:00Z",
+        "date_award_submitted_first": "2021-09-21T18:32:30.840Z",
+        "date_award_submitted_last": "2025-08-06T14:29:08.071Z",
+        "funders": {
+          "numFound": 1,
+          "start": 0,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "type": "funder",
+              "funding_type": "award",
+              "funder_name": "Environmental Molecular Sciences Laboratory",
+              "funder_id": 100000015
+            }
+          ]
+        },
+        "persons": {
+          "numFound": 2,
+          "start": 0,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "type": "person",
+              "first_name": "Weilin",
+              "last_name": "Jiang",
+              "role": "lead_investigator",
+              "orcid_id": "0000000183028313"
+            },
+            {
+              "type": "person",
+              "first_name": "Hang",
+              "last_name": "Zang",
+              "role": "co-lead_investigator"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
