@@ -15,6 +15,11 @@ import { VERSION } from '../version.js';
 
 export const USER_AGENT = `osti-award-mcp/${VERSION}`;
 
+/** Retries after the first attempt, unless ClientConfig.maxRetries says otherwise */
+export const DEFAULT_MAX_RETRIES = 2;
+/** Base backoff delay in ms, unless ClientConfig.retryDelay says otherwise */
+export const DEFAULT_RETRY_DELAY_MS = 1000;
+
 export interface ClientConfig {
   baseURL?: string;
   /** Per-attempt timeout in ms */
@@ -67,7 +72,12 @@ export function createHttpClient(
   config: ClientConfig,
   defaultBaseURL: string
 ): AxiosInstance {
-  const { baseURL = defaultBaseURL, timeout = 15000, maxRetries = 2, retryDelay = 1000 } = config;
+  const {
+    baseURL = defaultBaseURL,
+    timeout = 15000,
+    maxRetries = DEFAULT_MAX_RETRIES,
+    retryDelay = DEFAULT_RETRY_DELAY_MS
+  } = config;
   const client = axios.create({
     baseURL,
     timeout,
@@ -266,6 +276,29 @@ export class TtlCache {
       }
     }
   }
+}
+
+/** Wait ms milliseconds, or reject with cancelledMessage as soon as the signal aborts */
+export function sleep(
+  ms: number,
+  signal: AbortSignal | undefined,
+  cancelledMessage: string
+): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new OstiApiError(cancelledMessage));
+      return;
+    }
+    const onAbort = (): void => {
+      clearTimeout(timer);
+      reject(new OstiApiError(cancelledMessage));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 /** Settle with the promise, or reject as cancelled when the signal aborts first */

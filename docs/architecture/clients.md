@@ -3,7 +3,7 @@ type: Architecture
 title: "API clients"
 description: "The two upstream clients and their shared HTTP plumbing: base URLs, headers, retries with backoff, timeouts, cancellation, the TTL cache, the bounded date scan and API key handling."
 tags: [architecture, http, retries, cache]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-06T20:22:01Z" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:38:26Z" }
 sources:
   - id: http-base
     resource: https://github.com/tyson-swetnam/osti-award-mcp/blob/main/src/client/http-base.ts
@@ -79,8 +79,11 @@ throws before any request when a keyed method is called without a key. The recor
 
 ## Records client
 
-The records client trims and drops empty parameters, reads the total from `X-Total-Count`, and rejects a text
-body (XML or HTML) instead of returning an empty list.[^records-client] [^records-client-tests] The
+The records client trims and drops empty parameters, reads the total from `X-Total-Count`, and rejects a body
+that is not a JSON list instead of returning an empty list, describing its status, content type, length and first
+200 characters. The one exception is OSTI.GOV's rate-limit answer, an HTTP 200 HTML page titled "Too Many
+Requests": the client waits and retries it with backoff, because the axios retry policy only acts on error
+statuses.[^records-client] [^records-client-tests] The
 [search_osti_records](../tools/search-osti-records.md) handler converts `offset` and `limit` to `page` and `rows`
 and dates to `MM/DD/YYYY` before calling it.[^search-records] See [OSTI.GOV records API](../osti-api/records-api.md).
 
