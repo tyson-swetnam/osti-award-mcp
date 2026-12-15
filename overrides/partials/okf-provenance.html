@@ -1,0 +1,51 @@
+{#-
+  OKF provenance of a concept (OKF sections 4.1, 5.1 and 5.2): generator,
+  verification events, the described resource and the `sources` that body
+  footnotes cite. Each source gets an anchor named after its `id`.
+  The trust tier is "unverified" unless the page has a `verified` event.
+-#}
+{% set m = page.meta %}
+{% if m and (m.sources or m.generated) %}
+  <aside class="okf-provenance" aria-labelledby="okf-provenance-title">
+    <h2 id="okf-provenance-title">Provenance</h2>
+    <dl class="okf-meta">
+      {% if m.generated %}
+        <dt>Generated</dt>
+        <dd><code>{{ m.generated.by }}</code>{% if m.generated.at %}, {{ (m.generated.at | string)[:10] }}{% endif %}</dd>
+      {% endif %}
+      <dt>Trust tier</dt>
+      <dd>
+        {% if m.verified %}
+          <span class="okf-pill okf-pill--verified">verified</span>
+        {% else %}
+          <span class="okf-pill">unverified</span>
+        {% endif %}
+      </dd>
+      {% if m.resource %}
+        <dt>Resource</dt>
+        <dd>
+          {% if "://" in m.resource %}
+            <a href="{{ m.resource }}"><code>{{ m.resource }}</code></a>
+          {% else %}
+            <code>{{ m.resource }}</code>
+          {% endif %}
+        </dd>
+      {% endif %}
+    </dl>
+    {% if m.sources %}
+      <p class="okf-sources-title">Sources cited on this page</p>
+      <ol class="okf-sources">
+        {% for s in m.sources %}
+          <li id="source-{{ s.id }}">
+            {% if s.resource and "://" in s.resource %}
+              <a href="{{ s.resource }}">{{ s.title or s.resource }}</a>
+            {% else %}
+              {{ s.title or s.resource }}
+            {% endif %}
+            <code>{{ s.id }}</code>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  </aside>
+{% endif %}

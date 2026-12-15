@@ -77,8 +77,8 @@ mcp-config.json.local
 live-probe/
 
 # Local docs site build (scripts/check-docs.sh --build)
-_site/
-docs/.jekyll-cache/
+site/
+.cache/
 
 # --- Claude Code local settings & MCP configs (may contain secrets) ---
 # See the claude-project-template repo ("Claude Project Gitignore").

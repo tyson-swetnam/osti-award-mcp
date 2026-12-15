@@ -1,0 +1,109 @@
+# Zensical site configuration (https://zensical.org) for the docs/ OKF bundle.
+# Build locally:  scripts/check-docs.sh --build   (or: pip install -r requirements-docs.txt && zensical serve)
+# Deployed by .github/workflows/docs.yml to https://tyson-swetnam.github.io/osti-award-mcp/
+
+[project]
+site_name = "OSTI Award MCP Server"
+site_url = "https://tyson-swetnam.github.io/osti-award-mcp/"
+site_description = "Read-only MCP server for DOE awards in the OSTI Award DOI Service and DOE research outputs in OSTI.GOV."
+site_author = "Tyson Swetnam"
+copyright = "Copyright &copy; 2026 osti-award-mcp contributors &middot; MIT License"
+
+repo_url = "https://github.com/tyson-swetnam/osti-award-mcp"
+repo_name = "tyson-swetnam/osti-award-mcp"
+edit_uri = "edit/main/docs/"
+
+nav = [
+  { "Home" = [ "index.md", "overview.md" ] },
+  { "Guides" = [ { "Contents" = "guides/index.md" }, "guides/installation.md", "guides/connecting-clients.md", "guides/http-transport.md", "guides/troubleshooting.md" ] },
+  { "Tools" = [ { "Contents" = "tools/index.md" }, "tools/search-osti-awards.md", "tools/get-osti-award.md", "tools/list-osti-vocabularies.md", "tools/search-osti-records.md", "tools/get-osti-record.md", "tools/lookup-award-by-number.md", "tools/lookup-organization.md" ] },
+  { "Resources" = [ { "Contents" = "resources/index.md" }, "resources/award.md", "resources/record.md", "resources/vocabulary.md" ] },
+  { "Reference" = [ { "Contents" = "reference/index.md" }, "reference/search-results.md", "reference/award-record.md", "reference/osti-record.md", "reference/errors.md", "reference/configuration.md", "reference/mcp-protocol.md" ] },
+  { "OSTI APIs" = [ { "Contents" = "osti-api/index.md" }, "osti-api/award-search.md", "osti-api/award-record-endpoint.md", "osti-api/vocabularies.md", "osti-api/keyed-endpoints.md", "osti-api/records-api.md" ] },
+  { "Architecture" = [ { "Contents" = "architecture/index.md" }, "architecture/request-flow.md", "architecture/clients.md", "architecture/normalization.md" ] },
+  { "Development" = [ { "Contents" = "development/index.md" }, "development/setup.md", "development/testing.md", "development/adding-a-tool.md", { "Change log" = "log.md" } ] },
+]
+
+extra_css = ["stylesheets/extra.css"]
+
+[project.theme]
+# Template overrides live outside docs/ so the OKF bundle stays content-only.
+# overrides/main.html renders each concept's OKF provenance (type, generated, sources).
+custom_dir = "overrides"
+language = "en"
+features = [
+  "content.action.edit",
+  "content.action.view",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "search.suggest",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "lucide/atom"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "amber"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "amber"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/tyson-swetnam/osti-award-mcp"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/globe"
+link = "https://www.osti.gov/award-doi-service/"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+toc.toc_depth = 3
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tasklist.custom_checkbox = true

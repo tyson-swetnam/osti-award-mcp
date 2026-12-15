@@ -1,0 +1,24 @@
+{#-
+  Zensical template override for the docs/ OKF v0.3 bundle.
+
+  Same as the built-in partials/content.html, plus a provenance panel built
+  from the concept's OKF frontmatter (overrides/partials/okf-provenance.html).
+  Concept files carry OKF keys only; this template reads them.
+-#}
+{% extends "base.html" %}
+
+{% block content %}
+  {% include "partials/actions.html" %}
+  {% if "<h1" not in page.content %}
+    <h1>{{ page.title | d(config.site_name, true) }}</h1>
+  {% endif %}
+  {% if page.meta and page.meta.type %}
+    <p class="okf-type">{{ page.meta.type }}</p>
+  {% endif %}
+  {{ page.content }}
+  {% include "partials/okf-provenance.html" %}
+  {% include "partials/tags.html" %}
+  {% include "partials/source-file.html" %}
+  {% include "partials/feedback.html" %}
+  {% include "partials/comments.html" %}
+{% endblock %}

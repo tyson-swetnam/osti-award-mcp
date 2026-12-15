@@ -21,7 +21,7 @@ Node.js 20+ (22 in CI).
 | `npm run validate:live` | Build, then a fast live smoke test of the built server |
 | `npm run lint` / `type-check` / `format` / `format:check` | Code quality |
 | `scripts/probe-osti-api.sh [outdir]` | Curl probes of the upstream parameter behaviour |
-| `scripts/check-docs.sh [--build]` | Validate (and optionally render) the `docs/` OKF bundle |
+| `scripts/check-docs.sh [--build\|--serve]` | Validate the `docs/` OKF bundle; `--build` renders it with Zensical into `site/`, `--serve` previews it |
 
 ## Project layout
 
