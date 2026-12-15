@@ -10,7 +10,7 @@
  *   with {statusCode, statusMessage, errorDescription}.
  */
 
-import type { AxiosInstance } from 'axios';
+import type { AxiosInstance, AxiosResponse } from 'axios';
 import type { OstiRecord, RawOstiRecord, RecordSearchParams } from '../types/osti-api.types.js';
 import { normalizeRecord } from '../utils/normalize.js';
 import {
@@ -58,7 +58,7 @@ export class OstiRecordsClient {
         params: query,
         signal: options.signal
       });
-      const list = expectArray(response.data, 'search');
+      const list = expectArray(response, 'search');
       const header: unknown = response.headers?.['x-total-count'];
       const total = Number(header);
       return {
@@ -76,7 +76,7 @@ export class OstiRecordsClient {
       const response = await this.client.get<unknown>(`/records/${encodeURIComponent(ostiId)}`, {
         signal: options.signal
       });
-      const list = expectArray(response.data, 'record lookup');
+      const list = expectArray(response, 'record lookup');
       return list[0] ? normalizeRecord(list[0]) : null;
     } catch (error) {
       if ((error as { response?: { status?: number } })?.response?.status === 404) {
@@ -93,10 +93,40 @@ export class OstiRecordsClient {
   }
 }
 
-function expectArray(data: unknown, operation: string): RawOstiRecord[] {
+/** First characters of a body, whitespace collapsed, for error messages */
+const SNIPPET_LENGTH = 200;
+
+/** Describe a response body that is not a JSON list: status, content type, size and a snippet */
+export function describeBody(response: Pick<AxiosResponse, 'data' | 'status' | 'headers'>): string {
+  const { data, status } = response;
+  const contentType: unknown = response.headers?.['content-type'];
+  const parts = [`HTTP ${status}`];
+  if (typeof contentType === 'string' && contentType) {
+    parts.push(contentType);
+  }
+  if (typeof data === 'string') {
+    const text = data.replace(/\s+/g, ' ').trim();
+    parts.push(`${data.length} characters`);
+    parts.push(
+      text
+        ? `body: ${JSON.stringify(text.length > SNIPPET_LENGTH ? `${text.slice(0, SNIPPET_LENGTH)}...` : text)}`
+        : 'empty body'
+    );
+  } else {
+    parts.push(data === null ? 'null body' : `${typeof data} body`);
+  }
+  return parts.join(', ');
+}
+
+function expectArray(
+  response: Pick<AxiosResponse, 'data' | 'status' | 'headers'>,
+  operation: string
+): RawOstiRecord[] {
+  const data: unknown = response.data;
   if (!Array.isArray(data)) {
-    const kind = typeof data === 'string' ? 'text (XML or HTML?)' : typeof data;
-    throw new OstiApiError(`Unexpected ${SERVICE} ${operation} response: ${kind}, not a JSON list`);
+    throw new OstiApiError(
+      `Unexpected ${SERVICE} ${operation} response (not a JSON list): ${describeBody(response)}`
+    );
   }
   return data.filter(
     (r): r is RawOstiRecord => typeof r === 'object' && r !== null && 'osti_id' in r
