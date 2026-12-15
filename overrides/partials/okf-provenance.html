@@ -1,5 +1,5 @@
 {#-
-  OKF provenance of a concept (OKF sections 4.1, 5.1 and 5.2): generator,
+  OKF provenance of a concept (OKF sections 4.1, 5.1 and 5.2): type, generator,
   verification events, the described resource and the `sources` that body
   footnotes cite. Each source gets an anchor named after its `id`.
   The trust tier is "unverified" unless the page has a `verified` event.
@@ -9,6 +9,10 @@
   <aside class="okf-provenance" aria-labelledby="okf-provenance-title">
     <h2 id="okf-provenance-title">Provenance</h2>
     <dl class="okf-meta">
+      {% if m.type %}
+        <dt>Type</dt>
+        <dd>{{ m.type }}</dd>
+      {% endif %}
       {% if m.generated %}
         <dt>Generated</dt>
         <dd><code>{{ m.generated.by }}</code>{% if m.generated.at %}, {{ (m.generated.at | string)[:10] }}{% endif %}</dd>
