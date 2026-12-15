@@ -36,6 +36,18 @@ function childEnv(extra: Record<string, string> = {}): Record<string, string> {
   return { ...env, LOG_LEVEL: 'error', ...extra };
 }
 
+/** structuredContent of a tool result; a tool error fails with its message instead of a TypeError. */
+function toolData<T>(result: {
+  isError?: boolean;
+  structuredContent?: unknown;
+  content?: unknown;
+}): T {
+  if (result.isError || result.structuredContent === undefined) {
+    throw new Error(`Tool call failed: ${JSON.stringify(result.content)}`);
+  }
+  return result.structuredContent as T;
+}
+
 async function freePort(): Promise<number> {
   const server = createNetServer();
   server.listen(0, '127.0.0.1');
@@ -101,16 +113,12 @@ live.each<['legacy' | 'modern']>([['legacy'], ['modern']])(
         name: 'get_osti_award',
         arguments: { ostiId: 60012460 }
       });
-      expect((award.structuredContent as { award: { leadSite: string } }).award.leadSite).toBe(
-        'ASCRINCITE'
-      );
+      expect(toolData<{ award: { leadSite: string } }>(award).award.leadSite).toBe('ASCRINCITE');
       const rec = await client.callTool({
         name: 'get_osti_record',
         arguments: { ostiId: '17258222' }
       });
-      expect((rec.structuredContent as { record: { doi: string } }).record.doi).toBe(
-        '10.1063/5.0353742'
-      );
+      expect(toolData<{ record: { doi: string } }>(rec).record.doi).toBe('10.1063/5.0353742');
       const missing = await client.callTool({
         name: 'get_osti_award',
         arguments: { ostiId: 99999999 }

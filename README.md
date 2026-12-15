@@ -3,6 +3,9 @@
 [![CI](https://github.com/tyson-swetnam/osti-award-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/tyson-swetnam/osti-award-mcp/actions/workflows/ci.yml)
 [![Live API](https://github.com/tyson-swetnam/osti-award-mcp/actions/workflows/live-api.yml/badge.svg)](https://github.com/tyson-swetnam/osti-award-mcp/actions/workflows/live-api.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Docs](https://github.com/tyson-swetnam/osti-award-mcp/actions/workflows/docs.yml/badge.svg)](https://tyson-swetnam.github.io/osti-award-mcp/)
+
+**Documentation:** https://tyson-swetnam.github.io/osti-award-mcp/
 
 An MCP (Model Context Protocol) server that gives AI assistants read-only access to two public U.S.
 Department of Energy (DOE) Office of Scientific and Technical Information (OSTI) APIs:

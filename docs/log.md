@@ -1,5 +1,9 @@
 # Bundle history
 
+## 2026-12-15
+
+* **Update**: The bundle is now rendered with Zensical instead of Jekyll. The Jekyll scaffolding (`_config.yml`, `_layouts/`, `_includes/`, `assets/site.css`) is gone; the site configuration is `zensical.toml` at the repository root, a template override in `overrides/` renders each concept's `type`, `generated` and `sources` as a provenance panel, and `stylesheets/extra.css` styles it. [Development setup](development/setup.md) describes the new `scripts/check-docs.sh --build` and `--serve` options and the Docs site workflow. Concept content is unchanged.
+
 ## 2026-12-06
 
 * **Update**: [Keyed endpoints](osti-api/keyed-endpoints.md) records that an invalid key gets HTTP 403, observed live through the built server. [search_osti_awards](tools/search-osti-awards.md) documents that `oldest`, `endingSoon` and date scans keep only awards that have the date, because Solr sorts undated awards first. [get_osti_award](tools/get-osti-award.md) resolves related DOIs only. [Search results](reference/search-results.md) gives the page-based `nextOffset` rule for OSTI.GOV.

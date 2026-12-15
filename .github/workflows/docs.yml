@@ -1,18 +1,25 @@
 name: Docs site
 
 # Validates docs/ as an Open Knowledge Format (OKF) v0.3 bundle, builds it
-# with GitHub Pages' Jekyll, and deploys it to GitHub Pages from main.
-# Pull requests that touch docs/ get the validation and build, not the deploy.
+# with Zensical (zensical.toml, overrides/), and deploys it to GitHub Pages
+# from main. Pull requests get the validation and build, not the deploy.
+# GitHub Pages for the repository must use "GitHub Actions" as its source.
 on:
   push:
     branches: [main]
     paths:
       - 'docs/**'
-      - '.github/workflows/pages.yml'
+      - 'overrides/**'
+      - 'zensical.toml'
+      - 'requirements-docs.txt'
+      - '.github/workflows/docs.yml'
   pull_request:
     paths:
       - 'docs/**'
-      - '.github/workflows/pages.yml'
+      - 'overrides/**'
+      - 'zensical.toml'
+      - 'requirements-docs.txt'
+      - '.github/workflows/docs.yml'
   workflow_dispatch:
 
 permissions:
@@ -42,25 +49,16 @@ jobs:
             -o "$RUNNER_TEMP/okf-validate.py"
           python "$RUNNER_TEMP/okf-validate.py" docs --strict
 
-      - name: Check for Liquid syntax in the bundle
-        # Jekyll would execute it; OKF content must render as written
+      - name: Build with Zensical
         run: |
-          if grep -rnE '\{\{|\{%' docs --include='*.md'; then
-            echo "::error::Liquid syntax found in docs/*.md"
-            exit 1
-          fi
-
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./docs
-          destination: ./_site
+          pip install --quiet -r requirements-docs.txt
+          zensical build --clean --strict
 
       - name: Check rendered links
-        # jekyll-relative-links rewrites links to concepts; a link still ending
-        # in .md points at a file that is not in the bundle
+        # Zensical rewrites links to pages in the bundle; a link still ending
+        # in .md points at a file that is not part of the site
         run: |
-          if grep -rnoE 'href="[^"#:]*\.md(#[^"]*)?"' _site --include='*.html'; then
+          if grep -rnoE 'href="[^"#:]*\.md(#[^"]*)?"' site --include='*.html'; then
             echo "::error::Links to missing .md files in the built site"
             exit 1
           fi
@@ -70,7 +68,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./_site
+          path: ./site
 
   deploy:
     name: Deploy to GitHub Pages

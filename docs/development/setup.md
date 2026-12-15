@@ -32,8 +32,11 @@ sources:
   - id: check-docs
     resource: https://github.com/tyson-swetnam/osti-award-mcp/blob/main/scripts/check-docs.sh
     title: "Docs bundle check script"
+  - id: zensical-config
+    resource: https://github.com/tyson-swetnam/osti-award-mcp/blob/main/zensical.toml
+    title: "Zensical site configuration"
   - id: pages-workflow
-    resource: https://github.com/tyson-swetnam/osti-award-mcp/blob/main/.github/workflows/pages.yml
+    resource: https://github.com/tyson-swetnam/osti-award-mcp/blob/main/.github/workflows/docs.yml
     title: "Docs site workflow"
 ---
 
@@ -77,7 +80,8 @@ npm run dev          # tsx watch src/index.ts
 | `src/utils/` | `normalize.ts` and the logger |
 | `tests/` | Unit, protocol and live tests, fixtures and helpers |
 | `scripts/` | Live probe, live smoke check, docs check |
-| `docs/` | This documentation (OKF bundle and Jekyll site) |
+| `docs/` | This documentation (an OKF bundle) |
+| `zensical.toml`, `overrides/` | Zensical site configuration and the template that renders OKF provenance |
 
 [^entry] [^server] [^tools-index]
 
@@ -88,9 +92,11 @@ TypeScript in strict mode, ES modules with `.js` import suffixes, Prettier forma
 
 ## Docs
 
-`scripts/check-docs.sh` validates this bundle and checks that no page contains Liquid syntax; `--build` also
-builds the site with Jekyll in Docker and checks rendered links.[^check-docs] The site is published by the Pages
-workflow.[^pages-workflow]
+`scripts/check-docs.sh` validates this bundle; `--build` also builds the site with Zensical into `site/` and checks
+rendered links, and `--serve` previews it at http://127.0.0.1:8000.[^check-docs] The site configuration is
+`zensical.toml`; `overrides/main.html` renders each concept's `type`, `generated` and `sources` frontmatter as a
+provenance panel.[^zensical-config] The Docs site workflow validates and builds the site on pull requests and
+deploys it to GitHub Pages from `main`.[^pages-workflow]
 
 [^package-json]: package.json
 [^ci]: CI workflow
@@ -101,4 +107,5 @@ workflow.[^pages-workflow]
 [^eslint]: ESLint configuration
 [^logger]: Logger configuration (src/utils/logger.ts)
 [^check-docs]: Docs bundle check script
+[^zensical-config]: Zensical site configuration
 [^pages-workflow]: Docs site workflow

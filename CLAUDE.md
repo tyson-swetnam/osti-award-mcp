@@ -37,13 +37,13 @@ npm run type-check            # tsc for src (tsconfig.json) and tests (tsconfig.
 npm run format:check          # prettier check, as in CI; npm run format fixes it
 MCP_TRANSPORT=http PORT=3000 node build/index.js     # HTTP mode: /mcp and /health
 scripts/probe-osti-api.sh [outdir]  # curl probes of API parameter behaviour (default live-probe/, git-ignored)
-scripts/check-docs.sh [--build]     # validate docs/ as an OKF 0.3 bundle; --build renders it with Pages' Jekyll (Docker)
+scripts/check-docs.sh [--build|--serve]  # validate docs/ as an OKF 0.3 bundle; --build renders it with Zensical (site/), --serve previews
 ```
 
 CI (`.github/workflows/ci.yml`) gates on type-check, lint, prettier, test and build, audits
 dependencies, then smoke-tests the Docker image's MCP handshake over stdio and HTTP.
 `.github/workflows/live-api.yml` runs `test:live` and `validate-live.mjs` weekly and on demand (the
-keyed tests run only if the `OSTI_API_KEY` secret exists). `.github/workflows/pages.yml` validates and
+keyed tests run only if the `OSTI_API_KEY` secret exists). `.github/workflows/docs.yml` validates and
 builds `docs/` and deploys it to GitHub Pages from `main`. For end-to-end checks, use the `/verify`
 skill (`.claude/skills/verify/SKILL.md`).
 
@@ -117,13 +117,15 @@ To add a tool: schemas in `src/types/mcp-tools.types.ts`, handler in `src/tools/
 
 ## Documentation site (`docs/`)
 
-`docs/` is an Open Knowledge Format (OKF) v0.3 bundle rendered by Jekyll at
-https://tyson-swetnam.github.io/osti-award-mcp/. Keep it OKF-conformant:
+`docs/` is an Open Knowledge Format (OKF) v0.3 bundle rendered by Zensical (`zensical.toml`, pinned in
+`requirements-docs.txt`) at https://tyson-swetnam.github.io/osti-award-mcp/. `overrides/main.html` renders each
+concept's `type`, `generated` and `sources` as a provenance panel; keep templates and config outside `docs/`.
+A new page must also be added to `nav` in `zensical.toml`. Keep the bundle OKF-conformant:
 - A concept is a `.md` file whose frontmatter has `type`, `sources` (GitHub URLs of the files its
   facts come from), footnote citations whose labels are source ids, and `generated: { by, at }`.
 - Never add `verified` or a `human:` actor unless that person confirmed the page and gave their id.
 - `index.md` (below the root) and `log.md` have no frontmatter. Add a dated `log.md` entry per change.
-- Body links are file-relative `.md` links. Never write `{{` or `{%`, and escape `|` in table cells.
+- Body links are file-relative `.md` links. Escape `|` in table cells.
 - When behaviour changes, update the matching pages, then run `scripts/check-docs.sh`.
 
 ## OSTI API Integration
