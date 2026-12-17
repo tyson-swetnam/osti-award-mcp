@@ -175,6 +175,9 @@ https://www.osti.gov/api/docs/adsapi/introduction, OpenAPI `.../api/docs/api/ope
 
 **OSTI.GOV v1 records** (`https://www.osti.gov/api/v1`, docs https://www.osti.gov/api/v1/docs):
 - Public, GET only. Send `Accept: application/json` (some clients get XML otherwise).
+- **Rate limiting is HTTP 200 + an HTML page titled "Too Many Requests"** (`text/html`, ~12 KB), not a
+  429 (seen from GitHub Actions runners on 2026-12-15, in 4 of 6 live runs). axios-retry never sees it, so
+  `OstiRecordsClient.getList` retries that page itself (2 s, 4 s; `maxRetries`) and then fails with status 429.
 - Paging: `page` (1-based) and `rows`; the total is only in the `X-Total-Count` header, and `Link`
   gives next/last.
 - `sort` works only as `"publication_date desc|asc"` or `"entry_date desc|asc"`; any other value and

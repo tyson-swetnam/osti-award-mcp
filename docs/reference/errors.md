@@ -3,7 +3,7 @@ type: Reference
 title: "Errors"
 description: "How tool calls, resource reads and HTTP requests fail, with the exact messages the server and its clients produce and which failures are retried."
 tags: [reference, errors, retries, validation]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-06T20:22:01Z" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:38:26Z" }
 sources:
   - id: server
     resource: https://github.com/tyson-swetnam/osti-award-mcp/blob/main/src/server.ts
@@ -86,8 +86,13 @@ in sort spec 'bogus', pos=5)`.[^award-client-tests] [^fx-solr400] A cancelled ca
 
 **Unexpected bodies** are errors, never empty results: `Unexpected OSTI Award API search response (no
 "response.docs" list)`, `Unexpected OSTI Award API record response (no osti_id)`, and
-`Unexpected OSTI.GOV records API search response: text (XML or HTML?), not a JSON list`.[^award-client]
-[^records-client]
+`Unexpected OSTI.GOV records API search response (not a JSON list): HTTP 200, application/xml, 32 characters, body:
+"..."`.[^award-client] [^records-client]
+
+**Rate limits.** OSTI.GOV signals a rate limit with an HTTP 200 "Too Many Requests" HTML page. The records client
+retries it with backoff; if it persists the error is `OSTI.GOV records API <operation> was rate limited: OSTI.GOV
+answered with a "Too Many Requests" page <n> times. Wait a minute and try again.`[^records-client]
+See [OSTI.GOV records API](../osti-api/records-api.md).
 
 **Missing key.** Calling a keyed client method without a key fails with
 `This lookup needs an OSTI Award DOI Service API key; set OSTI_API_KEY` (the tools are not registered then).

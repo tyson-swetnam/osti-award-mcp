@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 
+* **Update**: [OSTI.GOV records API](osti-api/records-api.md) records that OSTI.GOV rate-limits with an HTTP 200 "Too Many Requests" HTML page (seen from GitHub Actions runners) and how the records client retries it. [Clients](architecture/clients.md) and [Errors](reference/errors.md) describe the retry, the rate-limit error and the new description of unexpected bodies.
 * **Update**: The bundle is now rendered with Zensical instead of Jekyll. The Jekyll scaffolding (`_config.yml`, `_layouts/`, `_includes/`, `assets/site.css`) is gone; the site configuration is `zensical.toml` at the repository root, a template override in `overrides/` renders each concept's `type`, `generated` and `sources` as a provenance panel, and `stylesheets/extra.css` styles it. [Development setup](development/setup.md) describes the new `scripts/check-docs.sh --build` and `--serve` options and the Docs site workflow. Concept content is unchanged.
 
 ## 2026-12-06
